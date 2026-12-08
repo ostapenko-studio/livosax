@@ -31,11 +31,19 @@ class CatalogTests(unittest.TestCase):
                     self.assertIn('<dt>Repertoire list</dt>', notes)
                     self.assertNotIn('<dt>Original artist</dt>', notes)
                     self.assertNotIn('<dt>Exercise</dt>', notes)
+                elif 'composer' in v:
+                    self.assertIn(v['composer'], notes)
+                    self.assertIn('<dt>Composer</dt>', notes)
+                    self.assertNotIn('<dt>Exercise</dt>', notes)
                 elif 'artist' in v:
                     self.assertIn(v['artist'], notes)
                     self.assertIn(v['book'], notes)
                     self.assertNotIn('Essential Elements', notes)
                     self.assertNotIn('<dt>Exercise</dt>', notes)
+                    if v['book'] == 'Other':
+                        self.assertIn('<dt>Collection</dt><dd>Other</dd>', notes)
+                        self.assertNotIn('<dt>Book</dt>', notes)
+                        self.assertNotIn('copy of the book', notes)
                 else:
                     self.assertIn('<dt>Exercise</dt>', notes)
                     self.assertIn('Essential Elements', notes)
